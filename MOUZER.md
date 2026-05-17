@@ -80,14 +80,45 @@ pio run -e my-esp32s3-diy-oled -t upload
 
 ## Post-flash Setup (Meshtastic app)
 
-1. **Region** → EU_433 or UA_433
-2. **Tx Power** → 30 dBm
-3. **Language** → Ukrainian
-4. **Canned Messages** → Rotary Encoder:
-   - Pin A (CLK) = 4
-   - Pin B (DT) = 5
-   - Pin Press (SW) = 6
-   - Enable rotary encoder
+### 1. Radio
+
+- **Region** → EU_433 or UA_433
+- **Tx Power** → 30 dBm
+
+### 2. Language
+
+**Config** → **Display** → **Display language** → Ukrainian
+
+### 3. Rotary Encoder (Canned Messages module)
+
+The encoder is used for navigating the OLED menu. Configure via:
+
+**Config** → **Module config** → **Canned messages**
+
+| Setting | Value |
+|---|---|
+| Canned messages enabled | ✓ |
+| Input broker Pin A (CLK) | 4 |
+| Input broker Pin B (DT) | 5 |
+| Input broker Pin Press (SW) | 6 |
+| Input event Pin A | `CW` (clockwise) |
+| Input event Pin B | `CCW` (counter-clockwise) |
+| Input event Pin Press | `SELECT` |
+| Rotary encoder enabled | ✓ |
+
+After saving — reboot. The encoder scrolls through frames, press = select/action.
+
+### 4. Button (SW on GPIO 6)
+
+The encoder push button (SW, GPIO 6) also acts as the main hardware button:
+
+| Press | Action |
+|---|---|
+| Short press | Next screen frame |
+| Long press (2 s) | Toggle backlight / send position |
+| Double press | Toggle mute |
+
+No additional configuration needed — `BUTTON_PIN 6` is set at compile time.
 
 ## Updating from Upstream Meshtastic
 
